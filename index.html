@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportField - Đặt Sân Bóng Đá Trực Tuyến Hàng Đầu</title>
+  <meta name="description" content="Hệ thống đặt sân bóng đá mini 5, 7, 11 người trực tuyến chuyên nghiệp. Đặt chỗ nhanh chóng, giữ sân tức thì, phục vụ 24/7 với dịch vụ đẳng cấp nhất.">
+  <meta name="keywords" content="đặt sân bóng, đặt sân online, booking football pitch, sân bóng hà nội, sân cỏ nhân tạo, sân 5 người, sân 7 người, sân 11 người">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER SECTION -->
+  <header class="header">
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon">S</div>
+        Sport<span>Field</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#" class="nav-link active">Trang chủ</a></li>
+          <li><a href="#pitchListingSection" class="nav-link">Đặt sân</a></li>
+          <li><a href="#matchmakingSection" class="nav-link">Ghép kèo</a></li>
+          <li><a href="#" class="nav-link" id="navLinkDashboard">Lịch sử đặt</a></li>
+          <li><a href="#howItWorksSection" class="nav-link">Quy trình</a></li>
+          <li><a href="#servicesSection" class="nav-link">Dịch vụ</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <!-- User Profile Dropdown -->
+        <div class="user-profile" id="userProfile" style="display: none;">
+          <img class="user-avatar" id="headerUserAvatar" src="" alt="Avatar">
+          <span class="user-name" id="headerUserName">Khách</span>
+          <div class="user-dropdown" id="userDropdown">
+            <button class="dropdown-item" id="btnShowDashboard">Bảng điều khiển</button>
+            <button class="dropdown-item" id="btnLogout">Đăng xuất</button>
+          </div>
+        </div>
+        
+        <button class="btn btn-outline btn-login" id="btnLoginBtn">Đăng nhập</button>
+        <button class="btn btn-primary" onclick="document.getElementById('pitchListingSection').scrollIntoView({behavior: 'smooth'})">Đặt sân ngay</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-tagline">Hệ thống đặt sân thông minh 24/7</span>
+        <h1>Sân Bóng Đỉnh Cao<br><span class="gradient-text">Đặt Chỗ Dễ Dàng</span></h1>
+        <p class="hero-desc">Tìm kiếm sân bóng chất lượng cao quanh bạn, chọn khung giờ trống và đặt lịch thi đấu chỉ trong 30 giây. Trực quan - Tiện lợi - Uy tín.</p>
+        
+        <!-- Quick Search Bar -->
+        <div class="search-container">
+          <form class="search-form" id="searchForm">
+            <div class="search-group">
+              <label class="search-label" for="searchArea">Khu Vực</label>
+              <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <select class="search-field" id="searchArea">
+                  <option value="all">Tất cả khu vực</option>
+                  <option value="Nam Từ Liêm">Nam Từ Liêm</option>
+                  <option value="Cầu Giấy">Cầu Giấy</option>
+                  <option value="Thanh Xuân">Thanh Xuân</option>
+                  <option value="Đống Đa">Đống Đa</option>
+                  <option value="Hà Đông">Hà Đông</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="search-group">
+              <label class="search-label" for="searchDate">Ngày Đặt</label>
+              <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <input class="search-field" type="date" id="searchDate">
+              </div>
+            </div>
+            
+            <div class="search-group">
+              <label class="search-label" for="searchTime">Khung Giờ</label>
+              <div class="search-input-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <select class="search-field" id="searchTime">
+                  <option value="all">Tất cả giờ</option>
+                  <option value="morning">Sáng (06:00 - 11:30)</option>
+                  <option value="afternoon">Chiều (12:00 - 17:00)</option>
+                  <option value="peak">Giờ Vàng (17:30 - 20:30)</option>
+                  <option value="night">Tối/Đêm (20:30 - 23:30)</option>
+                </select>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary search-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Tìm kiếm
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOW IT WORKS SECTION -->
+  <section class="how-it-works" id="howItWorksSection">
+    <div class="container">
+      <div class="section-title">
+        <h2>Quy Trình Đặt Sân Đơn Giản</h2>
+        <p>Bắt đầu trận đấu kịch tính của bạn chỉ với 3 bước thao tác cực kỳ nhanh gọn.</p>
+      </div>
+      
+      <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>1. Chọn Sân Bóng</h3>
+          <p>Duyệt danh sách các sân bóng theo khu vực mong muốn, lựa chọn loại sân thích hợp cho đội (sân 5, 7 hoặc 11 người).</p>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h3>2. Chọn Giờ & Đặt Chỗ</h3>
+          <p>Xem trạng thái sân trống theo thời gian thực, lựa chọn các khung giờ phù hợp và điền thông tin người đặt.</p>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3>3. Nhận Sân & Thi Đấu</h3>
+          <p>Hệ thống tự động lưu giữ chỗ, bạn nhận thông tin xác nhận qua tin nhắn. Chỉ cần đến sân và tận hưởng trận đấu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PITCH LISTING SECTION -->
+  <section class="pitch-listing" id="pitchListingSection">
+    <div class="container">
+      <div class="section-title">
+        <h2>Danh Sách Sân Bóng Nổi Bật</h2>
+        <p>Lựa chọn sân bóng phù hợp nhất với đội của bạn từ các tổ hợp sân cao cấp.</p>
+      </div>
+      
+      <!-- Smart Filtering System -->
+      <div class="pitch-controls">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">Tất Cả Sân</button>
+          <button class="filter-btn" data-filter="5">Sân 5 Người</button>
+          <button class="filter-btn" data-filter="7">Sân 7 Người</button>
+          <button class="filter-btn" data-filter="11">Sân 11 Người</button>
+        </div>
+        
+        <div class="price-slider-group">
+          <span class="price-slider-label">Giá tối đa/giờ:</span>
+          <div class="price-range-wrapper">
+            <input type="range" class="price-slider" id="priceSlider" min="200000" max="1500000" step="50000" value="1500000">
+            <span class="price-display" id="priceValDisplay">1.5 triệu ₫</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pitches Cards Grid -->
+      <div class="pitch-grid" id="pitchGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MATCHMAKING SECTION -->
+  <section class="matchmaking" id="matchmakingSection">
+    <div class="container">
+      <div class="section-title">
+        <h2>Cáp Kèo - Tìm Đối Giao Hữu</h2>
+        <p>Hệ thống hỗ trợ ghép đội, xin giao lưu cùng các đội bóng khác trong khu vực.</p>
+      </div>
+      
+      <div class="matchmaking-header-actions">
+        <h3>Danh sách các kèo đang mở</h3>
+        <button class="btn btn-primary" id="btnOpenMatchModal">Đăng Tin Cáp Kèo</button>
+      </div>
+
+      <div class="match-grid" id="matchGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SERVICES & AMENITIES SECTION -->
+  <section class="services" id="servicesSection">
+    <div class="container">
+      <div class="section-title">
+        <h2>Tiện Ích & Dịch Vụ Đi Kèm</h2>
+        <p>Chúng tôi cung cấp đầy đủ các tiện ích phụ trợ nhằm mang lại trải nghiệm thi đấu thể thao thoải mái nhất.</p>
+      </div>
+      
+      <div class="steps-container">
+        <div class="step-card" style="padding: 30px 20px;">
+          <div class="step-icon-box" style="margin-bottom: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Căn Tin Tiện Ích</h3>
+          <p>Cung cấp các loại nước giải khát, nước điện giải thể thao mát lạnh và đồ ăn nhẹ bổ sung năng lượng nhanh chóng.</p>
+        </div>
+        
+        <div class="step-card" style="padding: 30px 20px;">
+          <div class="step-icon-box" style="margin-bottom: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3>Thuê Giày & Trang Phục</h3>
+          <p>Có đầy đủ các cỡ giày đá bóng cỏ nhân tạo chất lượng và áo pitch chia đội phục vụ các trận giao hữu đột xuất.</p>
+        </div>
+        
+        <div class="step-card" style="padding: 30px 20px;">
+          <div class="step-icon-box" style="margin-bottom: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+          </div>
+          <h3>Phòng Tắm & Locker</h3>
+          <p>Khu thay đồ khép kín sạch sẽ, tủ khóa đồ cá nhân an toàn và hệ thống tắm nước nóng lạnh thư giãn sau trận đấu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-container auth-modal-container glassmorphism">
+      <button class="modal-close auth-modal-close" id="authClose" aria-label="Close modal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="auth-modal-wrapper">
+        <!-- Left Side: Brand Branding Banner -->
+        <div class="auth-brand-side">
+          <div class="auth-brand-overlay"></div>
+          <div class="auth-brand-content">
+            <div class="brand-logo">S</div>
+            <h2 class="brand-title">Sport<span>Field</span></h2>
+            <p class="brand-tagline">Nơi kết nối đam mê, bùng cháy cùng sân cỏ.</p>
+            <div class="brand-features-list">
+              <div class="brand-feature-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Đặt lịch nhanh 30s giữ sân ngay</span>
+              </div>
+              <div class="brand-feature-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Hủy sân linh hoạt, tự động hoàn cọc</span>
+              </div>
+              <div class="brand-feature-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Tìm đối, cáp kèo giao hữu dễ dàng</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Forms Panel -->
+        <div class="auth-form-side">
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="tabLogin">Đăng nhập</button>
+            <button class="auth-tab-btn" id="tabRegister">Đăng ký</button>
+          </div>
+          
+          <!-- Login form -->
+          <form class="auth-form active" id="loginForm">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <input class="form-input" type="email" id="loginEmail" placeholder="example@gmail.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Mật khẩu</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input class="form-input" type="password" id="loginPassword" placeholder="••••••" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit-btn">Đăng Nhập</button>
+          </form>
+          
+          <!-- Register form -->
+          <form class="auth-form" id="registerForm">
+            <div class="form-group">
+              <label class="form-label" for="regFullName">Họ và Tên</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input class="form-input" type="text" id="regFullName" placeholder="Nguyễn Văn A" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <input class="form-input" type="email" id="regEmail" placeholder="example@gmail.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Số điện thoại</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <input class="form-input" type="tel" id="regPhone" placeholder="0987654321" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Mật khẩu</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <input class="form-input" type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regRole">Vai Trò</label>
+              <div class="auth-input-wrapper">
+                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                <select class="form-input" id="regRole" required>
+                  <option value="CUSTOMER">Khách Hàng (Đặt Sân)</option>
+                  <option value="MANAGER">Chủ Sân Bóng (Quản Lý)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit-btn">Đăng Ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD MODAL -->
+  <div class="modal-overlay" id="dashboardModal">
+    <div class="modal-container dashboard-modal-container">
+      <div class="modal-header">
+        <div class="modal-title" id="dashboardTitle">Bảng Điều Khiển</div>
+        <button class="modal-close" id="dashboardClose" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+          <div class="user-summary">
+            <img class="user-summary-avatar" id="dashUserAvatar" src="" alt="Avatar">
+            <div class="user-summary-info">
+              <h4 id="dashUserName">Tên Người Dùng</h4>
+              <span class="user-role-badge" id="dashUserRole">CUSTOMER</span>
+            </div>
+          </div>
+          <nav class="dashboard-nav" id="dashNav">
+            <!-- Rendered dynamically based on user role -->
+          </nav>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="dashboard-content" id="dashContent">
+          <!-- Panels rendered dynamically -->
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title">Đánh Giá Sân Bóng</div>
+        <button class="modal-close" id="reviewClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-body" id="reviewForm" style="display: block; padding: 20px;">
+        <input type="hidden" id="reviewStadiumId">
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label">Chọn Số Sao Đánh Giá</label>
+          <div class="rating-stars-input" id="ratingStarsInput">
+            <span class="star-btn" data-value="1">★</span>
+            <span class="star-btn" data-value="2">★</span>
+            <span class="star-btn" data-value="3">★</span>
+            <span class="star-btn" data-value="4">★</span>
+            <span class="star-btn" data-value="5">★</span>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label" for="reviewComment">Bình luận của bạn</label>
+          <textarea class="form-input" id="reviewComment" rows="4" placeholder="Chia sẻ trải nghiệm thực tế của bạn tại sân..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; height: 45px;">Đăng đánh giá</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FIND MATCHMAKING POST MODAL -->
+  <div class="modal-overlay" id="matchPostModal">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-title">Đăng Tin Cáp Kèo Mới</div>
+        <button class="modal-close" id="matchPostClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form class="modal-body" id="matchPostForm" style="display: block; padding: 20px;">
+        <div class="form-group">
+          <label class="form-label" for="matchStadiumSelect">Chọn Cụm Sân Bóng</label>
+          <select class="form-input" id="matchStadiumSelect" required>
+            <!-- Dynamic list of APPROVED stadiums -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="matchFieldSelect">Chọn Sân Đấu</label>
+          <select class="form-input" id="matchFieldSelect" required>
+            <!-- Dynamic based on selected stadium -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="matchDateInput">Ngày Thi Đấu</label>
+          <input class="form-input" type="date" id="matchDateInput" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="matchSlotSelect">Khung Giờ</label>
+          <select class="form-input" id="matchSlotSelect" required>
+            <!-- Dynamic time slots -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="matchTeamName">Tên Đội Của Bạn</label>
+          <input class="form-input" type="text" id="matchTeamName" placeholder="FC Cầu Giấy" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="matchPlayers">Số cầu thủ còn thiếu (nếu ghép đội)</label>
+          <input class="form-input" type="number" id="matchPlayers" min="1" max="11" value="2" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="matchContent">Nội dung tin nhắn / Yêu cầu kèo</label>
+          <textarea class="form-input" id="matchContent" rows="3" placeholder="Ví dụ: Cần tìm đối cứng sân 7, trình độ trung bình yếu, chia tiền sân hoặc ghép thêm 2 người đá cùng ca..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; height: 45px; margin-top: 15px;">Đăng tin tìm kèo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. BOOKING MODAL (POPUP WINDOW) -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          Xác Nhận Đặt Sân 
+          <span id="modalPitchTypeBadge">Mở rộng</span>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Left Side: Pitch info and Time Slots -->
+        <div class="modal-detail-side">
+          <div class="modal-pitch-summary">
+            <img class="modal-pitch-img" id="modalPitchImg" src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=200&q=80" alt="Football Pitch">
+            <div class="modal-pitch-desc">
+              <h4 id="modalPitchName">Tên sân bóng</h4>
+              <p id="modalPitchInfo">Sân 7 người - Khu vực</p>
+              <p class="slot-price-mod" id="modalPitchPriceText" style="font-weight: 700; font-size: 0.9rem; margin-top: 4px;">450.000 đ / giờ</p>
+            </div>
+          </div>
+          
+          <div class="booking-group">
+            <label class="booking-label" for="bookingDate">Chọn Ngày Đá</label>
+            <input class="booking-date-input" type="date" id="bookingDate">
+          </div>
+          
+          <div class="booking-group">
+            <label class="booking-label">Khung Giờ Còn Trống (90 Phút/Trận)</label>
+            <div class="slots-grid" id="slotsContainer">
+              <!-- Slots will be rendered here dynamically -->
+            </div>
+          </div>
+          
+          <div class="booking-group">
+            <label class="booking-label">Dịch Vụ Tiện Ích Đi Kèm</label>
+            <div id="modalServicesContainer" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+              <!-- Dynamic services list with checkboxes & quantities -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Side: User info and Invoice calculator -->
+        <form class="modal-form-side" id="modalForm">
+          <div class="form-group">
+            <label class="form-label" for="customerName">Họ Và Tên Người Đặt</label>
+            <input class="form-input" type="text" id="customerName" placeholder="Ví dụ: Nguyễn Văn A" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="customerPhone">Số Điện Thoại</label>
+            <input class="form-input" type="tel" id="customerPhone" placeholder="Ví dụ: 0987654321" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="bookingNotes">Ghi Chú Kèm Theo (Tùy chọn)</label>
+            <textarea class="form-input" id="bookingNotes" placeholder="Yêu cầu áo pitch đấu, bóng tập thêm, thuê giày nước giải khát..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Phương Thức Thanh Toán</label>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-color);">
+                <input type="radio" name="paymentMethod" value="CASH" checked>
+                Thanh toán tiền mặt tại sân
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-color);">
+                <input type="radio" name="paymentMethod" value="MOMO">
+                Thanh toán chuyển khoản MoMo (Khuyên dùng)
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-color);">
+                <input type="radio" name="paymentMethod" value="BANKING">
+                Quét mã QR Banking (Chuyển khoản)
+              </label>
+            </div>
+          </div>
+          
+          <!-- Live Cost Calculation Summary -->
+          <div class="bill-summary">
+            <h4>Chi Tiết Hóa Đơn</h4>
+            <div class="bill-row">
+              <span>Khung giờ đã chọn:</span>
+              <span id="summarySelectedSlots" style="font-weight: 600;">Chưa chọn</span>
+            </div>
+            <div class="bill-row">
+              <span>Giá cơ bản (90 phút):</span>
+              <span id="summaryBasePrice">0 ₫</span>
+            </div>
+            <div class="bill-row">
+              <span>Phụ thu/Giảm giá khung giờ:</span>
+              <span id="summarySurcharge">0 ₫</span>
+            </div>
+            <div class="bill-row">
+              <span>Dịch vụ đi kèm:</span>
+              <span id="summaryServicesPrice">0 ₫</span>
+            </div>
+            <div class="bill-row total">
+              <span>Tổng Cộng:</span>
+              <span class="total-amount" id="summaryTotalAmount">0 ₫</span>
+            </div>
+            <div class="bill-row" style="border-top: 1px dashed var(--border-color); padding-top: 8px; font-size: 0.85rem;">
+              <span>Đặt cọc giữ sân (30%):</span>
+              <span id="summaryDepositAmount" style="font-weight: 600; color: var(--color-warning);">0 ₫</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Xác nhận đặt sân
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. TOAST CONTAINER (POPUP ALERTS) -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- 8. FOOTER SECTION -->
+  <footer class="footer" id="contactSection">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: About -->
+        <div class="footer-col footer-about">
+          <a href="#" class="logo" style="margin-bottom: 12px;">
+            <div class="logo-icon">S</div>
+            Sport<span>Field</span>
+          </a>
+          <p>Hệ thống đặt sân bóng trực tuyến toàn quốc, hỗ trợ người chơi tìm kiếm và đặt sân chơi thể thao một cách nhanh chóng, minh bạch và an toàn.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Col 2: Navigation Links -->
+        <div class="footer-col">
+          <h3>Chức Năng</h3>
+          <ul class="footer-links">
+            <li><a href="#">Trang chủ</a></li>
+            <li><a href="#pitchListingSection">Danh sách sân</a></li>
+            <li><a href="#howItWorksSection">Quy trình đặt</a></li>
+            <li><a href="#servicesSection">Dịch vụ đi kèm</a></li>
+            <li><a href="#">Giải đấu tổ chức</a></li>
+          </ul>
+        </div>
+        
+        <!-- Col 3: Contact Details -->
+        <div class="footer-col">
+          <h3>Liên Hệ</h3>
+          <ul class="contact-info">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              0987.654.321
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              contact@sportfield.vn
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Mỹ Đình, Nam Từ Liêm, Hà Nội
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Col 4: Location Map Placeholder -->
+        <div class="footer-col">
+          <h3>Vị Trí Sân Bóng</h3>
+          <div class="map-container">
+            <div class="map-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                <line x1="9" y1="3" x2="9" y2="18"></line>
+                <line x1="15" y1="6" x2="15" y2="21"></line>
+              </svg>
+              <span>Xem Bản Đồ Google Maps</span>
+              <p>Mỹ Đình, Đường Lê Đức Thọ, Nam Từ Liêm, Hà Nội</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer Copyright and policies -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 SportField Corporation. Bảo lưu mọi quyền.</p>
+        <div class="footer-policy-links">
+          <a href="#">Điều khoản bảo mật</a>
+          <a href="#">Chính sách hủy sân</a>
+          <a href="#">Quy tắc cộng đồng</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
