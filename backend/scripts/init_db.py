@@ -2,15 +2,24 @@ import sqlite3
 import hashlib
 import os
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "football_booking.db")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BACKEND_DIR = os.path.dirname(SCRIPT_DIR)
+DB_PATH = os.path.join(BACKEND_DIR, "data", "football_booking.db")
 
 def hash_password(password):
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 def init_db():
+    # Ensure data directory exists
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    
     if os.path.exists(DB_PATH):
-        os.remove(DB_PATH)
-        print("Existing database file removed.")
+        try:
+            os.remove(DB_PATH)
+            print("Existing database file removed.")
+        except PermissionError:
+            print("[Warning] Database file is locked. Please stop the backend server before resetting the database.")
+            return
 
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -220,13 +229,7 @@ def init_db():
     ]
     cursor.executemany("INSERT INTO users (full_name, email, phone, password_hash, avatar, role) VALUES (?, ?, ?, ?, ?, ?)", users_data)
 
-    # Locations (Starts empty, will be auto-created as Managers add stadiums)
-    locations_data = []
-
-    # Stadiums (Starts empty)
-    stadiums_data = []
-
-    # Field Types (Required meta data)
+    # Field Types
     field_types_data = [
         ("Sân 5 người", 5),
         ("Sân 7 người", 7),
@@ -234,10 +237,7 @@ def init_db():
     ]
     cursor.executemany("INSERT INTO field_types (type_name, player_count) VALUES (?, ?)", field_types_data)
 
-    # Fields (Starts empty, added by Manager)
-    fields_data = []
-
-    # Time Slots (Required meta data)
+    # Time Slots
     time_slots_data = [
         ("06:00", "07:30"),
         ("08:00", "09:30"),
@@ -248,18 +248,6 @@ def init_db():
         ("22:00", "23:30")
     ]
     cursor.executemany("INSERT INTO time_slots (start_time, end_time) VALUES (?, ?)", time_slots_data)
-
-    # Field Prices (Starts empty, added by Manager)
-    prices_to_insert = []
-
-    # Services (Starts empty, added by Manager)
-    services_data = []
-
-    # Reviews (Starts empty)
-    reviews_data = []
-
-    # Employees (Starts empty)
-    employees_data = []
 
     conn.commit()
     conn.close()

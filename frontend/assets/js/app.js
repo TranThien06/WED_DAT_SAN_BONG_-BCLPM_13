@@ -419,7 +419,7 @@ async function loadStadiums() {
   const grid = document.getElementById("pitchGrid");
   if (!grid) return;
   
-  grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--color-primary)">Đang tìm kiếm sân bóng...</div>`;
+  grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--color-primary)">Đang tìm kiếm sân bóng...</div>`;
   
   try {
     const url = `/api/stadiums?area=${currentSearchArea}&type=${currentFilterType}&max_price=${currentMaxPrice}`;
@@ -449,7 +449,7 @@ async function loadStadiums() {
       `).join("");
       
       const typeBadges = stadium.types.map(t => `Sân ${t}`).join(" | ");
-
+ 
       card.innerHTML = `
         <div class="pitch-card-img-wrapper">
           <img class="pitch-card-img" src="${stadium.image}" alt="${stadium.name}" loading="lazy">
@@ -517,7 +517,7 @@ async function openBookingFlow(stadiumId) {
       else if (firstFieldType === 11) baseHourPrice = 1100000;
     }
     document.getElementById("modalPitchPriceText").textContent = `Tiêu chuẩn từ ${formatCurrency(baseHourPrice)} / trận (90 phút)`;
-
+ 
     // Render utilities checkboxes
     const servicesContainer = document.getElementById("modalServicesContainer");
     servicesContainer.innerHTML = "";
@@ -576,7 +576,7 @@ async function openBookingFlow(stadiumId) {
         });
       });
     }
-
+ 
     // Default dates
     const dateInput = document.getElementById("bookingDate");
     const today = new Date().toISOString().split('T')[0];
@@ -589,7 +589,7 @@ async function openBookingFlow(stadiumId) {
     document.getElementById("bookingNotes").value = "";
     
     selectedSlot = null;
-
+ 
     // Load available slots
     await fetchSlotsAvailability(bookingStadium.stadium_id, today);
     
@@ -662,7 +662,7 @@ function updateBillSummary() {
   const summaryServicesPrice = document.getElementById("summaryServicesPrice");
   const summaryTotalAmount = document.getElementById("summaryTotalAmount");
   const summaryDepositAmount = document.getElementById("summaryDepositAmount");
-
+ 
   if (!selectedSlot) {
     summarySelectedSlots.textContent = "Chưa chọn khung giờ";
     summaryBasePrice.textContent = "0 ₫";
@@ -672,14 +672,11 @@ function updateBillSummary() {
     summaryDepositAmount.textContent = "0 ₫";
     return;
   }
-
+ 
   summarySelectedSlots.textContent = `${selectedSlot.start} - ${selectedSlot.end} (${selectedSlot.name})`;
   
-  // Base price in database is roughly 675k/90min for sân 7, 525k/90min for sân 5, etc.
-  // We'll calculate mock base price.
   let basePriceVal = 600000.0;
   if (bookingFields.length > 0) {
-    // Choose first field type standard pricing representation
     const firstFieldType = bookingFields[0].player_count;
     if (firstFieldType === 5) basePriceVal = 450000.0;
     else if (firstFieldType === 11) basePriceVal = 1100000.0;
@@ -697,10 +694,10 @@ function updateBillSummary() {
       servicesTotal += srv.price * qty;
     }
   }
-
+ 
   const grandTotal = actualCost + servicesTotal;
   const deposit = grandTotal * 0.3;
-
+ 
   summaryBasePrice.textContent = formatCurrency(basePriceVal);
   summarySurcharge.textContent = (surchargeVal >= 0 ? "+" : "") + formatCurrency(surchargeVal);
   summaryServicesPrice.textContent = formatCurrency(servicesTotal);
@@ -722,7 +719,7 @@ async function handleBookingSubmit(e) {
   const note = document.getElementById("bookingNotes").value.trim();
   const methodElement = document.querySelector("input[name='paymentMethod']:checked");
   const payment_method = methodElement ? methodElement.value : "CASH";
-
+ 
   // Build service payload
   const servicesPayload = [];
   for (const [sid, qty] of Object.entries(selectedServices)) {
@@ -737,7 +734,7 @@ async function handleBookingSubmit(e) {
     note: note,
     services: servicesPayload
   };
-
+ 
   try {
     const res = await apiRequest("/api/bookings", "POST", body, true);
     
@@ -875,7 +872,7 @@ async function renderCustomerBookings(container) {
             <div>Tổng: ${formatCurrency(b.total_amount)}</div>
             <div style="font-size: 0.78rem; color: var(--color-warning);">Cọc: ${formatCurrency(b.deposit_amount)}</div>
           </td>
-          <td><div style="font-size: 0.8rem; line-height: 1.3;">${srvText}</div></td>
+          <td><div style="font-size: 0.8rem; line-height: 1.3">${srvText}</div></td>
           <td>${statusBadge}<br>${payBadge}</td>
           <td>
             ${cancelBtn}
@@ -1002,8 +999,7 @@ async function handleReviewSubmit(e) {
 }
 
 // MATCHMAKING FRONTEND & CUSTOMER
-async function renderCustomerMatches(container) {
-  // Simple rendering of custom match list or add team details
+function renderCustomerMatches(container) {
   container.innerHTML = `
     <div class="dashboard-title-section">
       <h2>Danh Sách Lịch Sử Cáp Kèo</h2>

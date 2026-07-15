@@ -1,17 +1,18 @@
 import sqlite3
 import os
-
-DB_PATH = os.path.join(os.path.dirname(__file__), "football_booking.db")
+from app.config import DB_PATH
 
 def get_db_connection():
-    """Returns a SQLite connection with row_factory set to sqlite3.Row for dict access."""
+    """Returns a SQLite connection to the configured database path with FK constraints enabled."""
+    # Ensure data directory exists
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON;") # Enable foreign key constraints in SQLite
+    conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
 def execute_query(query, params=(), fetch_all=False, fetch_one=False, commit=False):
-    """Executes a query and returns the results or last inserted row ID."""
+    """Executes a database query and manages connection lifecycle and transactions."""
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
